@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports store website demo</title>
+<link rel="icon" href="../logo.png">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A complete one-page website for a sporting goods shop in English and Arabic with a language switch. It shows product categories, featured items with prices and an order-on-WhatsApp button for each, delivery and payment info, opening hours and a location section. Bright white and cobalt shop style with an illustrated shelf of sports gear, like a local sports store landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Cairo:wght@400;600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1020);--ink:light-dark(#0e1424,#eef2ff);--dim:light-dark(#4a5470,#a9b3d0);--blue:#1840d8;--blue2:#0f2a99;--org:#ff5a1f;--card:light-dark(#f2f5ff,#141b33);--line:light-dark(#dfe5f7,#26304f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body{font-family:Cairo,Inter,system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;line-height:1.02;margin:0;text-transform:uppercase}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:Cairo,sans-serif;text-transform:none;line-height:1.25}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:800 26px 'Barlow Condensed',sans-serif;text-decoration:none;white-space:nowrap;text-transform:uppercase}
+[dir=rtl] .logo{font-family:Cairo,sans-serif;font-size:20px;text-transform:none}
+.logo svg{width:32px;height:32px}
+.links{display:flex;gap:18px;margin-inline-start:auto}.links a{text-decoration:none;opacity:.85;font-weight:600}.links a:hover{opacity:1}
+@media(max-width:860px){.links{display:none}nav .lang{margin-inline-start:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:2px solid currentColor;background:none;color:inherit;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+[dir=rtl] .btn{font-family:Cairo,sans-serif}
+.btn.org{background:var(--org);border-color:var(--org);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+.lang{min-height:40px;padding:0 14px}
+nav .btn.org{display:none}@media(min-width:560px){nav .btn.org{display:inline-flex}}
+.hero{background:var(--blue);color:#fff;padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(46px,7.5vw,92px)}
+[dir=rtl] .hero h1{font-size:clamp(36px,6vw,62px)}
+.hero h1 span{display:block;color:#fff}
+.lead{font-size:18px;opacity:.9;max-width:34em;margin:16px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.art{width:100%;height:auto;display:block;border-radius:22px}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.perks div{background:rgba(255,255,255,.12);border-radius:14px;padding:12px}
+.perks b{display:block;font-size:15px}.perks span{font-size:13px;opacity:.85}
+.sample{font-size:13px;opacity:.8;margin-top:14px}
+.kicker{color:var(--org);font-weight:700;margin:0 0 6px}
+h2{font-size:clamp(34px,5vw,54px);margin-bottom:22px}
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.cat{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.cat[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.item{background:var(--card);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.item svg{width:100%;height:130px;display:block}
+.item h3{font-size:22px}
+[dir=rtl] .item h3{font-size:18px}
+.item p{margin:0;color:var(--dim);font-size:14px}
+.pr{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.pr b{font:800 30px 'Barlow Condensed',sans-serif}.pr s{color:var(--dim);font-size:14px}
+.item .btn{border-color:var(--blue);color:var(--blue)}
+:root:not([data-theme=light]) .item .btn{color:light-dark(var(--blue),#9fb3ff);border-color:light-dark(var(--blue),#9fb3ff)}
+.how{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.step{background:var(--bg);border-radius:18px;padding:20px}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--org);color:#fff;font-weight:800;margin-bottom:10px}
+.step p{margin:6px 0 0;color:var(--dim)}
+.brands{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.brands span{border:2px dashed var(--line);border-radius:12px;padding:8px 14px;font-weight:700;color:var(--dim)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.hours div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--dim);margin:8px 0 0}
+.visit{background:var(--org);color:#fff}
+.visit .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.visit h2{margin:0}.visit p{margin:6px 0 0;font-size:17px}
+.visit .btn.w{background:#fff;color:var(--org);border-color:#fff}
+footer{padding:22px max(5vw,16px);color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.num{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff"/><path d="M20 3v34M3 20h34M8 8c8 6 16 6 24 0M8 32c8-6 16-6 24 0" stroke="#1840d8" stroke-width="2.4" fill="none"/></svg><span id="brand"></span></a>
+  <div class="links"><a href="#shop" data-t="navShop"></a><a href="#how" data-t="navHow"></a><a href="#visit" data-t="navVisit"></a></div>
+  <button class="btn lang" id="langBtn" type="button"></button>
+  <a class="btn org" id="navWa" data-t="order"></a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1 data-t="heroTitle"></h1>
+    <p class="lead" data-t="heroLead"></p>
+    <div class="cta"><a class="btn org" id="heroWa" data-t="heroCta"></a><a class="btn" id="heroCall"></a></div>
+    <div class="perks" id="perks"></div>
+    <p class="sample" data-t="sample"></p>
+  </div>
+  <svg class="art" viewBox="0 0 640 460" role="img" aria-label="Illustration of a shop shelf with a football, running shoes, dumbbells, a racket and a water bottle">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d58f0"/><stop offset="1" stop-color="#1235b8"/></linearGradient>
+      <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f7ff"/><stop offset="1" stop-color="#c9d3f5"/></linearGradient>
+      <radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c8cfe0"/></radialGradient>
+      <linearGradient id="shoe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#e24410"/></linearGradient>
+    </defs>
+    <rect width="640" height="460" fill="url(#sky)"/>
+    <g fill="#ffffff" opacity=".08"><rect x="30" y="30" width="180" height="400" rx="12"/><rect x="230" y="30" width="180" height="400" rx="12"/><rect x="430" y="30" width="180" height="400" rx="12"/></g>
+    <rect x="40" y="196" width="560" height="16" rx="4" fill="url(#wood)"/><rect x="40" y="380" width="560" height="16" rx="4" fill="url(#wood)"/>
+    <g fill="#0a1d70" opacity=".35"><rect x="60" y="212" width="520" height="8"/><rect x="60" y="396" width="520" height="8"/></g>
+    <!-- football -->
+    <ellipse cx="140" cy="194" rx="58" ry="6" fill="#0a1d70" opacity=".35"/>
+    <circle cx="140" cy="140" r="56" fill="url(#ball)"/>
+    <path d="M140 112l20 14-8 24h-24l-8-24z" fill="#1a1f2e"/><path d="M140 84v28M160 126l30-8M152 150l18 26M128 150l-18 26M120 126l-30-8" stroke="#1a1f2e" stroke-width="3"/>
+    <!-- shoe -->
+    <ellipse cx="330" cy="194" rx="96" ry="6" fill="#0a1d70" opacity=".35"/>
+    <path d="M240 186c0-30 10-62 40-68 18 18 44 22 70 22 26 0 56 14 68 30 6 8 6 16 0 16H246c-4 0-6-0-6 0z" fill="url(#shoe)"/>
+    <path d="M240 178h180v10H240z" fill="#ffffff"/>
+    <path d="M286 130l10 14M300 126l10 14M314 124l10 14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M330 156c20 0 44 4 60 14" stroke="#1840d8" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- bottle -->
+    <rect x="500" y="92" width="44" height="98" rx="12" fill="#ff5a1f"/><rect x="510" y="76" width="24" height="20" rx="5" fill="#ffffff"/><rect x="500" y="124" width="44" height="22" fill="#ffffff" opacity=".9"/>
+    <!-- dumbbells -->
+    <ellipse cx="160" cy="378" rx="96" ry="6" fill="#0a1d70" opacity=".35"/>
+    <g><rect x="92" y="336" width="136" height="12" rx="6" fill="#d9deec"/><rect x="80" y="316" width="22" height="52" rx="6" fill="#151a2b"/><rect x="104" y="324" width="14" height="36" rx="4" fill="#2b3350"/><rect x="218" y="316" width="22" height="52" rx="6" fill="#151a2b"/><rect x="202" y="324" width="14" height="36" rx="4" fill="#2b3350"/></g>
+    <!-- racket -->
+    <ellipse cx="400" cy="378" rx="70" ry="6" fill="#0a1d70" opacity=".35"/>
+    <g transform="rotate(-24 400 320)"><ellipse cx="400" cy="290" rx="44" ry="56" fill="none" stroke="#ffffff" stroke-width="8"/><path d="M370 260h60M364 280h72M364 300h72M370 320h60M386 240v100M400 236v108M414 240v100" stroke="#ffffff" stroke-width="2" opacity=".7"/><rect x="394" y="344" width="12" height="40" rx="4" fill="#ff5a1f"/></g>
+    <!-- yoga mat roll -->
+    <ellipse cx="545" cy="378" rx="52" ry="6" fill="#0a1d70" opacity=".35"/>
+    <rect x="500" y="320" width="90" height="56" rx="28" fill="#7bd3ff"/><circle cx="528" cy="348" r="22" fill="#4fb3ec"/><circle cx="528" cy="348" r="10" fill="#2a8fd0"/>
+  </svg>
+</div></header>
+
+<section class="band" id="shop"><div class="wrap">
+  <p class="kicker" data-t="shopKick"></p><h2 data-t="shopTitle"></h2>
+  <div class="cats" id="cats" role="group"></div>
+  <div class="grid" id="grid"></div>
+  <div class="brands" id="brands" aria-label="Brands"></div>
+</div></section>
+
+<section class="band how" id="how"><div class="wrap">
+  <p class="kicker" data-t="howKick"></p><h2 data-t="howTitle"></h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div><h2 data-t="faqTitle"></h2><div id="faq"></div></div>
+  <div><h2 data-t="hoursTitle"></h2><div class="hours" id="hours"></div></div>
+</div></section>
+
+<section class="band visit" id="visit"><div class="wrap">
+  <div><h2 data-t="visitTitle"></h2><p id="addr"></p></div>
+  <div class="cta"><a class="btn w" id="mapBtn" data-t="mapBtn"></a><a class="btn" id="visitWa" data-t="heroCta"></a></div>
+</div></section>
+
+<footer><span id="foot"></span><span class="num" id="footPhone"></span></footer>
+
+<script>
+{
+/* ===== Edit this block for each client ===== */
+const C={
+ name:{en:'Goal Line Sports',ar:'جول لاين سبورتس'},
+ phone:'+20 155 555 0147',
+ whatsapp:'201555550147',
+ maps:'https://maps.google.com/?q=Heliopolis+Cairo',
+ address:{en:'7 Sample Street, Heliopolis, Cairo',ar:'٧ شارع تجريبي، مصر الجديدة، القاهرة'},
+ perks:[{en:'Delivery in Cairo',ar:'توصيل في القاهرة',s:{en:'In 24–48 hours',ar:'خلال ٢٤–٤٨ ساعة'}},{en:'Cash or InstaPay',ar:'كاش أو إنستاباي',s:{en:'Pay on delivery',ar:'ادفع عند الاستلام'}},{en:'Easy exchange',ar:'استبدال سهل',s:{en:'Within 14 days',ar:'خلال ١٤ يوم'}}],
+ cats:[{id:'all',en:'All',ar:'الكل'},{id:'football',en:'Football',ar:'كرة القدم'},{id:'gym',en:'Gym',ar:'جيم'},{id:'running',en:'Running',ar:'جري'},{id:'racket',en:'Racket sports',ar:'ألعاب المضرب'}],
+ items:[
+  {cat:'football',icon:'ball',en:'Match football, size 5',ar:'كورة ماتش مقاس ٥',d:{en:'Hand-stitched, for grass and turf',ar:'خياطة يدوية، للنجيل والصناعي'},p:'650',old:'780'},
+  {cat:'football',icon:'shirt',en:'Team jersey set',ar:'طقم فانلة فريق',d:{en:'Shirt and shorts, printing available',ar:'تيشيرت وشورت، والطباعة متاحة'},p:'550'},
+  {cat:'gym',icon:'dumbbell',en:'Adjustable dumbbells 20 kg',ar:'دمبل قابل للتعديل ٢٠ كجم',d:{en:'Pair with case',ar:'جوز مع شنطة'},p:'2,900',old:'3,400'},
+  {cat:'gym',icon:'mat',en:'Yoga and training mat',ar:'مات يوجا وتمرين',d:{en:'10 mm, non-slip',ar:'١٠ مم، ضد الانزلاق'},p:'450'},
+  {cat:'running',icon:'shoe',en:'Road running shoes',ar:'حذاء جري',d:{en:'Light cushioning, sizes 39–46',ar:'تبطين خفيف، مقاسات ٣٩–٤٦'},p:'2,200'},
+  {cat:'running',icon:'bottle',en:'Sports water bottle',ar:'زجاجة مياه رياضية',d:{en:'750 ml, leak-proof',ar:'٧٥٠ مل، مانع للتسريب'},p:'180'},
+  {cat:'racket',icon:'racket',en:'Padel racket',ar:'مضرب بادل',d:{en:'Carbon face, for intermediate players',ar:'وجه كربون، للمستوى المتوسط'},p:'3,500'},
+  {cat:'racket',icon:'balls',en:'Padel balls, pack of 3',ar:'كور بادل، ٣ كور',d:{en:'Tournament pressure',ar:'ضغط بطولات'},p:'320'}],
+ brands:['Brand A','Brand B','Brand C','Brand D'],
+ hours:[{d:{en:'Saturday to Thursday',ar:'السبت إلى الخميس'},h:'11:00 AM – 11:00 PM'},{d:{en:'Friday',ar:'الجمعة'},h:'2:00 PM – 11:00 PM'}],
+ faq:[{q:{en:'Do you deliver outside Cairo?',ar:'بتوصلوا خارج القاهرة؟'},a:{en:'Yes, to all governorates in 3–5 days. The fee depends on the city.',ar:'أيوه، لكل المحافظات خلال ٣–٥ أيام، والمصاريف حسب المدينة.'}},
+  {q:{en:'Can I check the size before I pay?',ar:'أقدر أقيس قبل ما أدفع؟'},a:{en:'Yes. Try it on at delivery and pay only if it fits.',ar:'أيوه، جرّب عند الاستلام وادفع لو المقاس مظبوط.'}},
+  {q:{en:'Do you do team orders?',ar:'بتعملوا طلبات للفرق؟'},a:{en:'Yes, with names and numbers printed. Message us for a group price.',ar:'أيوه، بالأسامي والأرقام. كلمنا على سعر الجملة.'}}]
+};
+/* ===== Product drawings (no photos needed) ===== */
+const ICON={
+ ball:'<circle cx="80" cy="62" r="46" fill="#fff" stroke="#1a1f2e" stroke-width="3"/><path d="M80 40l18 13-7 21H69l-7-21z" fill="#1a1f2e"/><path d="M80 16v24M98 53l26-6M91 74l15 22M69 74l-15 22M62 53l-26-6" stroke="#1a1f2e" stroke-width="3"/>',
+ shirt:'<path d="M50 24l18-8h24l18 8 22 20-14 16-12-8v56H54V52l-12 8-14-16z" fill="#1840d8"/><path d="M68 16c4 10 20 10 24 0" stroke="#fff" stroke-width="4" fill="none"/><text x="80" y="82" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Barlow Condensed,sans-serif">10</text>',
+ dumbbell:'<rect x="40" y="56" width="80" height="10" rx="5" fill="#9aa3bd"/><rect x="26" y="36" width="20" height="50" rx="6" fill="#151a2b"/><rect x="114" y="36" width="20" height="50" rx="6" fill="#151a2b"/><rect x="46" y="44" width="10" height="34" rx="3" fill="#ff5a1f"/><rect x="104" y="44" width="10" height="34" rx="3" fill="#ff5a1f"/>',
+ mat:'<rect x="30" y="40" width="100" height="56" rx="28" fill="#7bd3ff"/><circle cx="58" cy="68" r="22" fill="#4fb3ec"/><circle cx="58" cy="68" r="10" fill="#2a8fd0"/>',
+ shoe:'<path d="M24 96c0-24 8-50 32-54 14 14 34 18 54 18 20 0 40 10 50 22 4 6 4 14-2 14z" fill="#ff5a1f"/><path d="M24 90h134v8H24z" fill="#fff"/><path d="M60 56l8 10M72 52l8 10M84 50l8 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ bottle:'<rect x="62" y="30" width="36" height="84" rx="10" fill="#1840d8"/><rect x="70" y="16" width="20" height="18" rx="4" fill="#ff5a1f"/><rect x="62" y="58" width="36" height="18" fill="#fff" opacity=".9"/>',
+ racket:'<g transform="rotate(-20 80 60)"><ellipse cx="80" cy="46" rx="32" ry="38" fill="#1840d8"/><g fill="#fff" opacity=".85"><circle cx="70" cy="34" r="3"/><circle cx="90" cy="34" r="3"/><circle cx="80" cy="46" r="3"/><circle cx="70" cy="58" r="3"/><circle cx="90" cy="58" r="3"/></g><rect x="74" y="82" width="12" height="34" rx="4" fill="#151a2b"/></g>',
+ balls:'<circle cx="56" cy="74" r="22" fill="#d8f25a"/><circle cx="104" cy="74" r="22" fill="#d8f25a"/><circle cx="80" cy="44" r="22" fill="#d8f25a"/><g stroke="#fff" stroke-width="3" fill="none"><path d="M40 66c10 6 22 6 32 0"/><path d="M88 66c10 6 22 6 32 0"/><path d="M64 36c10 6 22 6 32 0"/></g>'
+};
+const T={
+ en:{dir:'ltr',other:'العربية',navShop:'Shop',navHow:'How to order',navVisit:'Visit',order:'Order on WhatsApp',
+  heroTitle:'Gear up for every game.',heroLead:'Football, gym, running and padel gear at fair prices, with delivery across Cairo.',heroCta:'Order on WhatsApp',call:'Call',
+  sample:'Sample shop, products, prices and phone number for this demo.',shopKick:'Featured',shopTitle:'Shop the store',egp:'EGP',buy:'Order this',
+  howKick:'Easy',howTitle:'How to order',steps:[['Pick a product','Browse here and tap Order this.'],['Send on WhatsApp','The message is written for you. Add your size.'],['Get it delivered','Pay cash or InstaPay when it arrives.']],
+  faqTitle:'Questions',hoursTitle:'Opening hours',visitTitle:'Visit the shop',mapBtn:'Open in Google Maps',
+  waMsg:n=>`Hello ${n}, I'd like to order.`,itemMsg:(n,i,p)=>`Hello ${n}, I'd like to order: ${i} (${p} EGP). Is it available?`,rights:n=>`© ${new Date().getFullYear()} ${n}`},
+ ar:{dir:'rtl',other:'English',navShop:'المنتجات',navHow:'إزاي تطلب',navVisit:'زورنا',order:'اطلب على واتساب',
+  heroTitle:'جهّز نفسك لكل ماتش.',heroLead:'أدوات كورة وجيم وجري وبادل بأسعار حلوة، وتوصيل لكل القاهرة.',heroCta:'اطلب على واتساب',call:'اتصل',
+  sample:'محل ومنتجات وأسعار ورقم تليفون تجريبي لهذا العرض.',shopKick:'مختارات',shopTitle:'منتجاتنا',egp:'جنيه',buy:'اطلب ده',
+  howKick:'سهل',howTitle:'إزاي تطلب',steps:[['اختار المنتج','اتفرج هنا واضغط اطلب ده.'],['ابعت على واتساب','الرسالة مكتوبة لك، ضيف المقاس.'],['يوصلك لحد البيت','ادفع كاش أو إنستاباي عند الاستلام.']],
+  faqTitle:'أسئلة',hoursTitle:'مواعيد العمل',visitTitle:'زور المحل',mapBtn:'افتح على خرائط جوجل',
+  waMsg:n=>`أهلًا ${n}، حابب أطلب.`,itemMsg:(n,i,p)=>`أهلًا ${n}، حابب أطلب: ${i} (${p} جنيه). متوفر؟`,rights:n=>`© ${new Date().getFullYear()} ${n}`}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const wa=msg=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+let L='en',cat='all';try{L=localStorage.getItem('shopLang')||(navigator.language||'').slice(0,2)}catch(e){}
+if(!T[L])L='en';
+function grid(){
+ const t=T[L],nm=C.name[L];
+ $('cats').innerHTML=C.cats.map(c=>`<button class="cat" type="button" data-c="${c.id}" aria-pressed="${c.id===cat}">${esc(c[L])}</button>`).join('');
+ $('grid').innerHTML=C.items.filter(i=>cat==='all'||i.cat===cat).map(i=>`<article class="item"><svg viewBox="0 0 160 124" aria-hidden="true">${ICON[i.icon]||''}</svg><h3>${esc(i[L])}</h3><p>${esc(i.d[L])}</p><div class="pr"><b class="num">${esc(i.p)}</b><span>${esc(t.egp)}</span>${i.old?`<s class="num">${esc(i.old)}</s>`:''}</div><a class="btn" href="${esc(wa(t.itemMsg(nm,i[L],i.p)))}">${esc(t.buy)}</a></article>`).join('');
+}
+function render(){
+ const t=T[L],nm=C.name[L];
+ document.documentElement.lang=L;document.documentElement.dir=t.dir;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
+ $('brand').textContent=nm;$('langBtn').textContent=t.other;
+ ['navWa','heroWa','visitWa'].forEach(i=>$(i).href=wa(t.waMsg(nm)));
+ $('heroCall').href='tel:'+C.phone.replace(/\s/g,'');$('heroCall').innerHTML=`${esc(t.call)} <span class="num">${esc(C.phone)}</span>`;
+ $('perks').innerHTML=C.perks.map(p=>`<div><b>${esc(p[L])}</b><span>${esc(p.s[L])}</span></div>`).join('');
+ grid();
+ $('brands').innerHTML=C.brands.map(b=>`<span>${esc(b)}</span>`).join('');
+ $('steps').innerHTML=t.steps.map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+ $('faq').innerHTML=C.faq.map(f=>`<details><summary>${esc(f.q[L])}</summary><p>${esc(f.a[L])}</p></details>`).join('');
+ $('hours').innerHTML=C.hours.map(h=>`<div><span>${esc(h.d[L])}</span><b class="num">${esc(h.h)}</b></div>`).join('');
+ $('addr').textContent=C.address[L];$('mapBtn').href=C.maps;
+ $('foot').textContent=t.rights(nm);$('footPhone').textContent=C.phone;
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;grid()});
+$('langBtn').addEventListener('click',()=>{L=L==='en'?'ar':'en';try{localStorage.setItem('shopLang',L)}catch(e){}render()});
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym website demo</title>
+<link rel="icon" href="../logo.png">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A complete one-page gym website in English and Arabic with a language switch. It shows memberships with prices, a weekly class schedule, coaches, opening hours, frequent questions and a location section, with WhatsApp and call buttons. Dark iron and red poster style with an illustrated barbell scene, like a local fitness club landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111214;--ink:#f4f1ec;--dim:#b9b3aa;--red:#e3262f;--red2:#9e141b;--chalk:#f4f1ec;--steel:#2a2d33;--line:#33363d}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body{font-family:Cairo,Inter,system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:Cairo,sans-serif;font-weight:800;letter-spacing:0}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(17,18,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:24px Anton,sans-serif;text-decoration:none;white-space:nowrap}
+[dir=rtl] .logo{font-family:Cairo,sans-serif;font-weight:800;font-size:20px}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:18px;margin-inline-start:auto}
+.links a{text-decoration:none;color:var(--dim);font-weight:600}.links a:hover{color:var(--ink)}
+@media(max-width:860px){.links{display:none}nav .wrap>.lang{margin-inline-start:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--chalk);background:none;color:var(--ink);font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+[dir=rtl] .btn{font-family:Cairo,sans-serif}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.lang{min-height:40px;padding:0 14px}
+nav .btn.red{display:none}@media(min-width:560px){nav .btn.red{display:inline-flex}}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 70% 10%,#3a1013 0%,#111214 60%);padding-top:clamp(28px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,7vw,84px);text-transform:uppercase}
+[dir=rtl] .hero h1{text-transform:none;font-size:clamp(38px,6vw,64px);line-height:1.2}
+.hero p.lead{font-size:18px;color:var(--dim);max-width:34em;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.art{width:100%;height:auto;display:block;border-radius:22px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.facts div{border-top:2px solid var(--red);padding-top:10px}
+.facts b{display:block;font:28px Anton,sans-serif}.facts span{color:var(--dim);font-size:14px}
+[dir=rtl] .facts b{font-family:Cairo,sans-serif;font-weight:800}
+.sample{font-size:13px;color:var(--dim);margin-top:14px}
+/* sections */
+.kicker{color:var(--red);font-weight:700;margin:0 0 6px}
+h2{font-size:clamp(34px,5vw,52px);text-transform:uppercase;margin-bottom:24px}
+[dir=rtl] h2{text-transform:none}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.plan{background:var(--steel);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.plan.top{background:var(--red);color:#fff}
+.plan h3{font-size:26px}
+.price{font:48px Anton,sans-serif;line-height:1}.price small{font:600 15px Inter,sans-serif;opacity:.8}
+[dir=rtl] .price small{font-family:Cairo,sans-serif}
+.plan ul{margin:6px 0 10px;padding-inline-start:20px}.plan li{margin:4px 0}
+.plan .btn{margin-top:auto}.plan.top .btn{border-color:#fff;background:#fff;color:var(--red2)}
+.alt{background:var(--chalk);color:#141414}
+.alt .kicker{color:var(--red2)}
+.sched{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid #d8d2c8}
+.day b{font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#141414;color:#fff;border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.chip em{font-style:normal;color:#ff8a8f;margin-inline-start:6px}
+.coaches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.coach{display:flex;gap:14px;align-items:center;background:var(--steel);border-radius:18px;padding:18px}
+.av{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:28px Anton,sans-serif;background:linear-gradient(160deg,var(--red),var(--red2))}
+.coach p{margin:2px 0 0;color:var(--dim);font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+details p{color:var(--dim);margin:8px 0 0}
+.hours{display:grid;gap:6px}.hours div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:8px 0}
+.visit{background:var(--red);color:#fff}
+.visit .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.visit h2{margin:0}
+.visit p{margin:6px 0 0;font-size:17px}
+.visit .btn{background:#fff;color:var(--red2);border-color:#fff}
+.visit .btn.ghost{background:none;color:#fff}
+footer{padding:22px max(5vw,16px);color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.num{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="15" width="6" height="10" rx="1.5" fill="#e3262f"/><rect x="32" y="15" width="6" height="10" rx="1.5" fill="#e3262f"/><rect x="8" y="11" width="5" height="18" rx="1.5" fill="#f4f1ec"/><rect x="27" y="11" width="5" height="18" rx="1.5" fill="#f4f1ec"/><rect x="13" y="18" width="14" height="4" fill="#f4f1ec"/></svg><span id="brand"></span></a>
+  <div class="links"><a href="#plans" data-t="navPlans"></a><a href="#classes" data-t="navClasses"></a><a href="#coaches" data-t="navCoaches"></a><a href="#visit" data-t="navVisit"></a></div>
+  <button class="btn lang" id="langBtn" type="button"></button>
+  <a class="btn red" id="navWa" data-t="join"></a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1 data-t="heroTitle"></h1>
+    <p class="lead" data-t="heroLead"></p>
+    <div class="cta"><a class="btn red" id="heroWa" data-t="heroCta"></a><a class="btn" id="heroCall"></a></div>
+    <div class="facts" id="facts"></div>
+    <p class="sample" data-t="sample"></p>
+  </div>
+  <svg class="art" viewBox="0 0 640 480" role="img" aria-label="Illustration of a barbell on a rack in a lit gym">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1416"/><stop offset="1" stop-color="#151619"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26282d"/><stop offset="1" stop-color="#16171a"/></linearGradient>
+      <radialGradient id="lamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff2e0" stop-opacity=".55"/><stop offset="1" stop-color="#fff2e0" stop-opacity="0"/></radialGradient>
+      <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e6e1"/><stop offset="1" stop-color="#8f8b86"/></linearGradient>
+      <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4b53"/><stop offset="1" stop-color="#8d1118"/></linearGradient>
+    </defs>
+    <rect width="640" height="480" fill="url(#wall)"/>
+    <!-- far windows -->
+    <g opacity=".35"><rect x="40" y="60" width="120" height="150" rx="6" fill="#3d1d20"/><rect x="190" y="60" width="120" height="150" rx="6" fill="#3d1d20"/><rect x="340" y="60" width="120" height="150" rx="6" fill="#3d1d20"/><rect x="490" y="60" width="120" height="150" rx="6" fill="#3d1d20"/></g>
+    <path d="M0 330 L640 330 L640 480 L0 480Z" fill="url(#floor)"/>
+    <path d="M0 330 L640 330" stroke="#3b3e45" stroke-width="2"/>
+    <!-- lamp cone -->
+    <path d="M300 0 L340 0 L520 330 L120 330Z" fill="url(#lamp)"/>
+    <rect x="296" y="0" width="48" height="10" rx="3" fill="#cfc9c0"/>
+    <!-- rack -->
+    <g fill="#1d1f23" stroke="#4a4e56" stroke-width="2">
+      <rect x="150" y="120" width="22" height="250" rx="3"/><rect x="468" y="120" width="22" height="250" rx="3"/>
+      <rect x="140" y="360" width="42" height="14" rx="3"/><rect x="458" y="360" width="42" height="14" rx="3"/>
+      <rect x="150" y="112" width="340" height="14" rx="3"/>
+    </g>
+    <g fill="#e3262f"><rect x="172" y="214" width="14" height="10" rx="2"/><rect x="454" y="214" width="14" height="10" rx="2"/></g>
+    <!-- floor shadow -->
+    <ellipse cx="320" cy="400" rx="250" ry="20" fill="#000" opacity=".45"/>
+    <!-- barbell -->
+    <rect x="70" y="203" width="500" height="10" rx="5" fill="url(#bar)"/>
+    <g><rect x="96" y="150" width="26" height="116" rx="6" fill="url(#plate)"/><rect x="124" y="164" width="18" height="88" rx="5" fill="#c51d25"/><rect x="144" y="180" width="10" height="56" rx="3" fill="#2a2d33"/></g>
+    <g><rect x="518" y="150" width="26" height="116" rx="6" fill="url(#plate)"/><rect x="498" y="164" width="18" height="88" rx="5" fill="#c51d25"/><rect x="486" y="180" width="10" height="56" rx="3" fill="#2a2d33"/></g>
+    <path d="M100 156 L118 156" stroke="#ff9da1" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M522 156 L540 156" stroke="#ff9da1" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <!-- dumbbells on floor -->
+    <g transform="translate(96 352)"><rect x="0" y="6" width="58" height="8" rx="4" fill="#9a968f"/><rect x="-6" y="0" width="14" height="20" rx="4" fill="#2a2d33"/><rect x="50" y="0" width="14" height="20" rx="4" fill="#2a2d33"/></g>
+    <g transform="translate(486 352)"><rect x="0" y="6" width="58" height="8" rx="4" fill="#9a968f"/><rect x="-6" y="0" width="14" height="20" rx="4" fill="#e3262f"/><rect x="50" y="0" width="14" height="20" rx="4" fill="#e3262f"/></g>
+    <!-- chalk dust -->
+    <g fill="#f4f1ec" opacity=".5"><circle cx="300" cy="190" r="3"/><circle cx="318" cy="176" r="2"/><circle cx="338" cy="196" r="2.5"/><circle cx="352" cy="170" r="1.8"/></g>
+  </svg>
+</div></header>
+
+<section class="band" id="plans"><div class="wrap">
+  <p class="kicker" data-t="plansKick"></p><h2 data-t="plansTitle"></h2>
+  <div class="plans" id="planList"></div>
+</div></section>
+
+<section class="band alt" id="classes"><div class="wrap">
+  <p class="kicker" data-t="classKick"></p><h2 data-t="classTitle"></h2>
+  <div class="sched" id="sched"></div>
+</div></section>
+
+<section class="band" id="coaches"><div class="wrap">
+  <p class="kicker" data-t="coachKick"></p><h2 data-t="coachTitle"></h2>
+  <div class="coaches" id="coachList"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div><h2 data-t="faqTitle"></h2><div id="faq"></div></div>
+  <div><h2 data-t="hoursTitle"></h2><div class="hours" id="hours"></div></div>
+</div></section>
+
+<section class="band visit" id="visit"><div class="wrap">
+  <div><h2 data-t="visitTitle"></h2><p id="addr"></p></div>
+  <div class="cta"><a class="btn" id="mapBtn" data-t="mapBtn"></a><a class="btn ghost" id="visitWa" data-t="heroCta"></a></div>
+</div></section>
+
+<footer><span id="foot"></span><span class="num" id="footPhone"></span></footer>
+
+<script>
+{
+/* ===== Edit this block for each client ===== */
+const C={
+ name:{en:'Iron Lane Gym',ar:'آيرون لين جيم'},
+ phone:'+20 155 555 0123',           // shown and used for the Call button
+ whatsapp:'201555550123',             // digits only, with country code
+ maps:'https://maps.google.com/?q=Nasr+City+Cairo',
+ address:{en:'12 Sample Street, Nasr City, Cairo',ar:'١٢ شارع تجريبي، مدينة نصر، القاهرة'},
+ facts:[{v:'24/6',en:'Open days',ar:'أيام مفتوحة'},{v:'3',en:'Certified coaches',ar:'مدربين معتمدين'},{v:'400 m²',en:'Training floor',ar:'مساحة التمرين'}],
+ plans:[
+  {en:'Monthly',ar:'شهري',price:'900',per:{en:'EGP / month',ar:'جنيه / شهر'},items:{en:['Full gym access','Locker and showers','1 coach check-in'],ar:['دخول كامل للجيم','لوكر ودُش','متابعة مع مدرب مرة']}},
+  {en:'3 months',ar:'٣ شهور',price:'2,400',per:{en:'EGP total',ar:'جنيه إجمالي'},items:{en:['Everything in Monthly','Free body check','All group classes'],ar:['كل مميزات الشهري','قياس جسم مجاني','كل الكلاسات الجماعية']},top:true},
+  {en:'Yearly',ar:'سنوي',price:'8,500',per:{en:'EGP total',ar:'جنيه إجمالي'},items:{en:['Everything in 3 months','2 months free','Personal plan every 8 weeks'],ar:['كل مميزات ٣ شهور','شهرين مجانًا','خطة شخصية كل ٨ أسابيع']}}],
+ schedule:[
+  {d:{en:'Saturday',ar:'السبت'},c:[['Strength',  'قوة','7:00 PM'],['Spinning','سبينينج','8:30 PM']]},
+  {d:{en:'Sunday',ar:'الأحد'},c:[['CrossFit','كروس فيت','6:30 PM'],['Ladies HIIT','هيت للسيدات','11:00 AM']]},
+  {d:{en:'Monday',ar:'الاثنين'},c:[['Boxing','ملاكمة','8:00 PM'],['Mobility','مرونة','9:00 PM']]},
+  {d:{en:'Tuesday',ar:'الثلاثاء'},c:[['Strength','قوة','7:00 PM'],['Ladies HIIT','هيت للسيدات','11:00 AM']]},
+  {d:{en:'Wednesday',ar:'الأربعاء'},c:[['CrossFit','كروس فيت','6:30 PM'],['Spinning','سبينينج','8:30 PM']]},
+  {d:{en:'Thursday',ar:'الخميس'},c:[['Boxing','ملاكمة','8:00 PM']]}],
+ coaches:[{n:{en:'Coach Karim',ar:'كابتن كريم'},r:{en:'Strength and powerlifting',ar:'قوة ورفع أثقال'}},{n:{en:'Coach Mariam',ar:'كابتن مريم'},r:{en:'Ladies HIIT and nutrition',ar:'هيت للسيدات وتغذية'}},{n:{en:'Coach Omar',ar:'كابتن عمر'},r:{en:'Boxing and conditioning',ar:'ملاكمة ولياقة'}}],
+ hours:[{d:{en:'Saturday to Thursday',ar:'السبت إلى الخميس'},h:'7:00 AM – 12:00 AM'},{d:{en:'Ladies hours (daily)',ar:'ساعات السيدات (يوميًا)'},h:'10:00 AM – 2:00 PM'},{d:{en:'Friday',ar:'الجمعة'},h:{en:'Closed',ar:'مغلق'}}],
+ faq:[{q:{en:'Can I try before I join?',ar:'أقدر أجرب قبل الاشتراك؟'},a:{en:'Yes. Your first session is free, just message us on WhatsApp to book it.',ar:'أيوه، أول حصة مجانًا. ابعتلنا على واتساب ونحجزلك.'}},
+  {q:{en:'Is there a ladies-only time?',ar:'فيه مواعيد للسيدات بس؟'},a:{en:'Yes, every day from 10 AM to 2 PM with a female coach.',ar:'أيوه، كل يوم من ١٠ الصبح لـ ٢ الضهر مع كابتن سيدة.'}},
+  {q:{en:'Can I pause my membership?',ar:'أقدر أوقف الاشتراك مؤقتًا؟'},a:{en:'3-month and yearly plans can be paused once for up to 2 weeks.',ar:'اشتراك ٣ شهور والسنوي ممكن يتوقف مرة لحد أسبوعين.'}}]
+};
+/* ===== Page text (rarely needs changes) ===== */
+const T={
+ en:{dir:'ltr',other:'العربية',navPlans:'Memberships',navClasses:'Classes',navCoaches:'Coaches',navVisit:'Visit',join:'Join on WhatsApp',
+  heroTitle:'Train hard. Get strong.',heroLead:'A friendly neighbourhood gym with real coaches, a full free-weights floor and classes every evening.',heroCta:'Message us on WhatsApp',call:'Call',
+  sample:'Sample business, prices and phone number for this demo.',plansKick:'Simple prices',plansTitle:'Memberships',best:'Most popular',choose:'Choose this plan',
+  classKick:'Every week',classTitle:'Class schedule',coachKick:'Who trains you',coachTitle:'Our coaches',faqTitle:'Questions',hoursTitle:'Opening hours',
+  visitTitle:'Come for a free first session',mapBtn:'Open in Google Maps',waMsg:n=>`Hello ${n}, I'd like to know more about memberships.`,planMsg:(n,p)=>`Hello ${n}, I'm interested in the ${p} membership.`,rights:n=>`© ${new Date().getFullYear()} ${n}`},
+ ar:{dir:'rtl',other:'English',navPlans:'الاشتراكات',navClasses:'الكلاسات',navCoaches:'المدربين',navVisit:'زورنا',join:'اشترك على واتساب',
+  heroTitle:'تمرّن بجد. وابقى أقوى.',heroLead:'جيم قريب منك بمدربين حقيقيين، أوزان حرة كاملة، وكلاسات كل يوم بالليل.',heroCta:'كلمنا على واتساب',call:'اتصل',
+  sample:'نشاط وأسعار ورقم تليفون تجريبي لهذا العرض.',plansKick:'أسعار واضحة',plansTitle:'الاشتراكات',best:'الأكثر طلبًا',choose:'اختار الباقة دي',
+  classKick:'كل أسبوع',classTitle:'جدول الكلاسات',coachKick:'مين هيدربك',coachTitle:'المدربين',faqTitle:'أسئلة',hoursTitle:'مواعيد العمل',
+  visitTitle:'تعالى جرّب أول حصة مجانًا',mapBtn:'افتح على خرائط جوجل',waMsg:n=>`أهلًا ${n}، حابب أعرف تفاصيل الاشتراكات.`,planMsg:(n,p)=>`أهلًا ${n}، مهتم باشتراك ${p}.`,rights:n=>`© ${new Date().getFullYear()} ${n}`}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const wa=msg=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+let L='en';try{L=localStorage.getItem('gymLang')||(navigator.language||'').slice(0,2)}catch(e){}
+if(!T[L])L='en';
+function render(){
+ const t=T[L],nm=C.name[L],pick=v=>typeof v==='string'?v:v[L];
+ document.documentElement.lang=L;document.documentElement.dir=t.dir;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
+ $('brand').textContent=nm;$('langBtn').textContent=t.other;
+ ['navWa','heroWa','visitWa'].forEach(i=>$(i).href=wa(t.waMsg(nm)));
+ $('heroCall').href='tel:'+C.phone.replace(/\s/g,'');$('heroCall').innerHTML=`${esc(t.call)} <span class="num">${esc(C.phone)}</span>`;
+ $('facts').innerHTML=C.facts.map(f=>`<div><b class="num">${esc(f.v)}</b><span>${esc(f[L])}</span></div>`).join('');
+ $('planList').innerHTML=C.plans.map(p=>`<article class="plan${p.top?' top':''}">${p.top?`<p class="kicker" style="color:#fff;margin:0">${esc(t.best)}</p>`:''}<h3>${esc(p[L])}</h3><div class="price"><span class="num">${esc(p.price)}</span> <small>${esc(p.per[L])}</small></div><ul>${p.items[L].map(i=>`<li>${esc(i)}</li>`).join('')}</ul><a class="btn${p.top?'':' red'}" href="${esc(wa(t.planMsg(nm,p[L])))}">${esc(t.choose)}</a></article>`).join('');
+ $('sched').innerHTML=C.schedule.map(d=>`<div class="day"><b>${esc(d.d[L])}</b><div class="chips">${d.c.map(c=>`<span class="chip">${esc(L==='ar'?c[1]:c[0])}<em class="num">${esc(c[2])}</em></span>`).join('')}</div></div>`).join('');
+ $('coachList').innerHTML=C.coaches.map(c=>`<div class="coach"><span class="av" aria-hidden="true">${esc(c.n.en.replace('Coach ','')[0])}</span><div><b>${esc(c.n[L])}</b><p>${esc(c.r[L])}</p></div></div>`).join('');
+ $('faq').innerHTML=C.faq.map(f=>`<details><summary>${esc(f.q[L])}</summary><p>${esc(f.a[L])}</p></details>`).join('');
+ $('hours').innerHTML=C.hours.map(h=>`<div><span>${esc(h.d[L])}</span><b class="num">${esc(pick(h.h))}</b></div>`).join('');
+ $('addr').textContent=C.address[L];$('mapBtn').href=C.maps;
+ $('foot').textContent=t.rights(nm);$('footPhone').textContent=C.phone;
+}
+$('langBtn').addEventListener('click',()=>{L=L==='en'?'ar':'en';try{localStorage.setItem('gymLang',L)}catch(e){}render()});
+render();
+}
+</script>
+</body>
+</html>
